@@ -10,6 +10,10 @@ pub struct QueryRoot;
 
 #[juniper::graphql_object]
 impl QueryRoot {
+    fn api_version() -> &'static str {
+        "1.0"
+    }
+
     fn ping() -> FieldResult<Ping> {
         Ok(Ping {
             value: 42
