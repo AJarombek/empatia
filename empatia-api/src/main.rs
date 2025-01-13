@@ -3,7 +3,7 @@ use actix_web::{get, middleware, route, web, App, HttpResponse, HttpServer, Resp
 use actix_web::web::Html;
 use juniper::http::graphiql::graphiql_source;
 use juniper::http::GraphQLRequest;
-use log::log;
+use crate::routes::entry::entrypoint;
 use crate::schemas::schema::{create_schema, Schema};
 
 mod schemas;
@@ -35,6 +35,7 @@ async fn main() -> std::io::Result<()> {
         .app_data(web::Data::from(schema.clone()))
         .service(graphql)
         .service(graphiql)
+        .service(entrypoint)
         .wrap(Cors::permissive())
         .wrap(middleware::Logger::default())
     )

@@ -1,9 +1,35 @@
+use std::time::{SystemTime, UNIX_EPOCH};
 use juniper::{EmptyMutation, EmptySubscription, FieldResult, GraphQLObject, RootNode};
 
 #[derive(GraphQLObject)]
 #[graphql(description = "Ping")]
 struct Ping {
     value: i32,
+}
+
+#[derive(GraphQLObject)]
+#[graphql(description = "Post")]
+struct Post {
+    id: i32,
+    title: String,
+    content: String,
+    uri: String,
+    username: String,
+    creation_date: String,
+    modification_date: String,
+    deleted: bool,
+}
+
+#[derive(GraphQLObject)]
+#[graphql(description = "User")]
+struct User {
+    username: String,
+    password: String,
+    first_name: String,
+    last_name: String,
+    email: String,
+    phone: String,
+    avatar_uri: String,
 }
 
 pub struct QueryRoot;
@@ -16,7 +42,11 @@ impl QueryRoot {
 
     fn ping() -> FieldResult<Ping> {
         Ok(Ping {
-            value: 42
+            // Unix timestamp
+            value: match SystemTime::now().duration_since(UNIX_EPOCH) {
+                Ok(n) => n.as_secs() as i32,
+                Err(_) => 0,
+            }
         })
     }
 }
