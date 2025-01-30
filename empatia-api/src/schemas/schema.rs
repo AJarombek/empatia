@@ -1,5 +1,6 @@
 use std::time::{SystemTime, UNIX_EPOCH};
 use juniper::{EmptyMutation, EmptySubscription, FieldResult, GraphQLObject, RootNode};
+use crate::schemas::context::Context;
 
 #[derive(GraphQLObject)]
 #[graphql(description = "Ping")]
@@ -34,7 +35,7 @@ struct User {
 
 pub struct QueryRoot;
 
-#[juniper::graphql_object]
+#[juniper::graphql_object(context = Context)]
 impl QueryRoot {
     fn api_version() -> &'static str {
         "1.0"
@@ -51,7 +52,7 @@ impl QueryRoot {
     }
 }
 
-pub type Schema = RootNode<'static, QueryRoot, EmptyMutation, EmptySubscription>;
+pub type Schema = RootNode<'static, QueryRoot, EmptyMutation<Context>, EmptySubscription<Context>>;
 
 pub fn create_schema() -> Schema {
     Schema::new(QueryRoot {}, EmptyMutation::new(), EmptySubscription::new())
