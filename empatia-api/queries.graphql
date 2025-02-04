@@ -1,3 +1,4 @@
+# Prove that pinging the server sends an appropriate response
 query {
     ping {
         value
@@ -5,3 +6,15 @@ query {
     apiVersion
 }
 
+# Get basic results about users and posts
+query {
+    users {
+        username
+        phone
+    }
+    posts {
+        title
+        username
+        content
+    }
+}
