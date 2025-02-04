@@ -1,4 +1,5 @@
 use std::env;
+use dotenv::from_filename;
 use sqlx::{Pool, Postgres, Sqlite};
 use sqlx::postgres::PgPoolOptions;
 use sqlx::sqlite::SqlitePoolOptions;
@@ -10,7 +11,12 @@ pub enum DatabasePool {
 }
 
 pub async fn initialize_database() -> DatabasePool {
-    dotenv::dotenv().ok();
+    let env = env::var("EMPATIA_ENV").unwrap_or_else(|_| "local".to_string());
+    let env_file = match env.as_str() {
+        "production" => ".env.production",
+        _ => ".env",
+    };
+    from_filename(env_file).ok();
 
     let database_url = env::var("DATABASE_URL").expect("DATABASE_URL must be set");
     let database_type = env::var("DATABASE_TYPE").unwrap_or_else(|_| "sqlite".to_string());

@@ -1,0 +1,25 @@
+CREATE TABLE post (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    content TEXT,
+    uri TEXT NOT NULL,
+    username TEXT NOT NULL,
+    creation_date NUMERIC NOT NULL,
+    modification_date NUMERIC,
+    deleted NUMERIC
+);
+
+DROP TABLE IF EXISTS user;
+
+CREATE TABLE IF NOT EXISTS user (
+    username TEXT PRIMARY KEY,
+    password TEXT NOT NULL,
+    first_name TEXT NOT NULL,
+    last_name TEXT,
+    email TEXT NOT NULL,
+    phone TEXT,
+    avatar_uri TEXT
+);
+
+INSERT INTO user (username, password, first_name, last_name, email, phone, avatar_uri)
+VALUES ('andy', 'abc123', 'Andy', 'Jarombek', 'andrew@jarombek.com', '1-877-CASH-NOW', NULL);
