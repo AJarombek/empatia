@@ -1,3 +1,5 @@
+DROP TABLE IF EXISTS post;
+
 CREATE TABLE post (
     id INTEGER PRIMARY KEY,
     title TEXT NOT NULL,
@@ -23,3 +25,6 @@ CREATE TABLE IF NOT EXISTS user (
 
 INSERT INTO user (username, password, first_name, last_name, email, phone, avatar_uri)
 VALUES ('andy', 'abc123', 'Andy', 'Jarombek', 'andrew@jarombek.com', '1-877-CASH-NOW', NULL);
+
+INSERT INTO post (title, content, uri, username, creation_date, modification_date, deleted)
+VALUES ('First Post', 'Welcome to Empatia', '', 'andy', '2025-02-05 11:24:00', NULL, NULL);
