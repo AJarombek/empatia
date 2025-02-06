@@ -5,8 +5,8 @@ query FetchPosts {
         username
         content
         uri
-        creation_date
-        modification_date
+        creationDate
+        modificationDate
         deleted
     }
 }

@@ -15,17 +15,17 @@ type Post {
     content: String
     uri: String!
     username: String!
-    creation_date: String!
-    modification_date: String
+    creationDate: String!
+    modificationDate: String
     deleted: Boolean
 }
 
 type User {
     username: String!
     password: String!
-    first_name: String!
-    last_name: String
+    firstName: String!
+    lastName: String
     email: String!
     phone: String
-    avatar_uri: String
+    avatarUri: String
 }

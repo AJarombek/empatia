@@ -7,7 +7,7 @@ public class FetchPostsQuery: GraphQLQuery {
   public static let operationName: String = "FetchPosts"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"query FetchPosts { posts { __typename id title username content uri creation_date modification_date deleted } }"#
+      #"query FetchPosts { posts { __typename id title username content uri creationDate modificationDate deleted } }"#
     ))
 
   public init() {}
@@ -38,8 +38,8 @@ public class FetchPostsQuery: GraphQLQuery {
         .field("username", String.self),
         .field("content", String?.self),
         .field("uri", String.self),
-        .field("creation_date", String.self),
-        .field("modification_date", String?.self),
+        .field("creationDate", String.self),
+        .field("modificationDate", String?.self),
         .field("deleted", Bool?.self),
       ] }
 
@@ -48,8 +48,8 @@ public class FetchPostsQuery: GraphQLQuery {
       public var username: String { __data["username"] }
       public var content: String? { __data["content"] }
       public var uri: String { __data["uri"] }
-      public var creation_date: String { __data["creation_date"] }
-      public var modification_date: String? { __data["modification_date"] }
+      public var creationDate: String { __data["creationDate"] }
+      public var modificationDate: String? { __data["modificationDate"] }
       public var deleted: Bool? { __data["deleted"] }
     }
   }

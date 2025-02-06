@@ -10,7 +10,7 @@ import Foundation
 
 class Network {
     static let shared = Network()
-    let ipAddress = "169.254.29.144"
+    let ipAddress = "169.254.40.109"
     private(set) lazy var apollo = ApolloClient(url: URL(string: "http://\(ipAddress):8080/graphql")!)
 }
 
