@@ -8,9 +8,24 @@
 import SwiftUI
 
 struct FeedView: View {
+    @StateObject private var viewModel = FeedViewModel()
+    
     var body: some View {
-        Text("Welcome to the Feed!")
-            .navigationBarTitle("Feed", displayMode: .inline)
+        List(viewModel.posts ?? [], id: \.?.id) { post in
+            if let post = post {
+                VStack(alignment: .leading) {
+                    Text(post.title)
+                        .font(.headline)
+                    Text(post.username)
+                        .font(.subheadline)
+                    Text(post.content ?? "")
+                        .font(.body)
+                }
+            }
+        }
+        .onAppear {
+            viewModel.fetchPosts()
+        }
     }
 }
 
