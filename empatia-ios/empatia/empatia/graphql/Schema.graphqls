@@ -6,7 +6,7 @@ type Query {
 }
 
 type Ping {
-    value Int!
+    value: Int!
 }
 
 type Post {
@@ -17,7 +17,7 @@ type Post {
     username: String!
     creation_date: String!
     modification_date: String
-    deleted: Bool
+    deleted: Boolean
 }
 
 type User {

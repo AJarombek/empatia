@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		3F543E6B2D53F0E30038AB6F /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 3F543E6A2D53F0E30038AB6F /* Apollo */; };
+		3F543E7F2D54FB790038AB6F /* EmpatiaAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 3F543E7E2D54FB790038AB6F /* EmpatiaAPI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -81,6 +82,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3F543E6B2D53F0E30038AB6F /* Apollo in Frameworks */,
+				3F543E7F2D54FB790038AB6F /* EmpatiaAPI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -142,6 +144,7 @@
 			name = empatia;
 			packageProductDependencies = (
 				3F543E6A2D53F0E30038AB6F /* Apollo */,
+				3F543E7E2D54FB790038AB6F /* EmpatiaAPI */,
 			);
 			productName = empatia;
 			productReference = 3F543E362D53CA0B0038AB6F /* empatia.app */;
@@ -227,6 +230,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				3F543E692D53F0E30038AB6F /* XCRemoteSwiftPackageReference "apollo-ios" */,
+				3F543E7D2D54FB790038AB6F /* XCLocalSwiftPackageReference "EmpatiaAPI" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3F543E372D53CA0B0038AB6F /* Products */;
@@ -594,6 +598,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		3F543E7D2D54FB790038AB6F /* XCLocalSwiftPackageReference "EmpatiaAPI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = EmpatiaAPI;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		3F543E692D53F0E30038AB6F /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -610,6 +621,10 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 3F543E692D53F0E30038AB6F /* XCRemoteSwiftPackageReference "apollo-ios" */;
 			productName = Apollo;
+		};
+		3F543E7E2D54FB790038AB6F /* EmpatiaAPI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EmpatiaAPI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

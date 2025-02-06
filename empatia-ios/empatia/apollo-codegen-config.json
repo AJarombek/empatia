@@ -14,7 +14,7 @@
       }
     },
     "schemaTypes" : {
-      "path" : "./empatia/api/EmpatiaAPI",
+      "path" : "./EmpatiaAPI",
       "moduleType" : {
         "swiftPackageManager" : {
         }
