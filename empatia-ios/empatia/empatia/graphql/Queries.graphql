@@ -1,0 +1,12 @@
+query FetchPosts {
+    posts {
+        id
+        title
+        username
+        content
+        uri
+        creation_date
+        modification_date
+        deleted
+    }
+}

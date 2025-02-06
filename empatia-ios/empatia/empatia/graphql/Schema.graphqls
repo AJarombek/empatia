@@ -1,0 +1,31 @@
+type Query {
+    api_version: String!
+    ping: Ping
+    users: [User]
+    posts: [Post]
+}
+
+type Ping {
+    value Int!
+}
+
+type Post {
+    id: ID!
+    title: String!
+    content: String
+    uri: String!
+    username: String!
+    creation_date: String!
+    modification_date: String
+    deleted: Bool
+}
+
+type User {
+    username: String!
+    password: String!
+    first_name: String!
+    last_name: String
+    email: String!
+    phone: String
+    avatar_uri: String
+}

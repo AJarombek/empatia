@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3F543E6B2D53F0E30038AB6F /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 3F543E6A2D53F0E30038AB6F /* Apollo */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		3F543E472D53CA0F0038AB6F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -29,9 +33,33 @@
 		3F543E502D53CA0F0038AB6F /* empatiaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = empatiaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		3F543E772D53F86C0038AB6F /* Exceptions for "empatia" folder in "empatia" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				graphql/Schema.graphqls,
+			);
+			target = 3F543E352D53CA0B0038AB6F /* empatia */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		3F543E782D53F86C0038AB6F /* Exceptions for "empatia" folder in "Compile Sources" phase from "empatia" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = 3F543E322D53CA0B0038AB6F /* Sources */;
+			membershipExceptions = (
+				graphql/Schema.graphqls,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		3F543E382D53CA0B0038AB6F /* empatia */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				3F543E772D53F86C0038AB6F /* Exceptions for "empatia" folder in "empatia" target */,
+				3F543E782D53F86C0038AB6F /* Exceptions for "empatia" folder in "Compile Sources" phase from "empatia" target */,
+			);
 			path = empatia;
 			sourceTree = "<group>";
 		};
@@ -52,6 +80,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3F543E6B2D53F0E30038AB6F /* Apollo in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +141,7 @@
 			);
 			name = empatia;
 			packageProductDependencies = (
+				3F543E6A2D53F0E30038AB6F /* Apollo */,
 			);
 			productName = empatia;
 			productReference = 3F543E362D53CA0B0038AB6F /* empatia.app */;
@@ -195,6 +225,9 @@
 			);
 			mainGroup = 3F543E2D2D53CA0A0038AB6F;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3F543E692D53F0E30038AB6F /* XCRemoteSwiftPackageReference "apollo-ios" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3F543E372D53CA0B0038AB6F /* Products */;
 			projectDirPath = "";
@@ -560,6 +593,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3F543E692D53F0E30038AB6F /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apollographql/apollo-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.17.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3F543E6A2D53F0E30038AB6F /* Apollo */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3F543E692D53F0E30038AB6F /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			productName = Apollo;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 3F543E2E2D53CA0A0038AB6F /* Project object */;
 }
