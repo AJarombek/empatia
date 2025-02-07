@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		3F543E6B2D53F0E30038AB6F /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 3F543E6A2D53F0E30038AB6F /* Apollo */; };
 		3F543E7F2D54FB790038AB6F /* EmpatiaAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 3F543E7E2D54FB790038AB6F /* EmpatiaAPI */; };
+		3F543E852D56BB290038AB6F /* EmpatiaAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 3F543E842D56BB290038AB6F /* EmpatiaAPI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -81,6 +82,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3F543E852D56BB290038AB6F /* EmpatiaAPI in Frameworks */,
 				3F543E6B2D53F0E30038AB6F /* Apollo in Frameworks */,
 				3F543E7F2D54FB790038AB6F /* EmpatiaAPI in Frameworks */,
 			);
@@ -145,6 +147,7 @@
 			packageProductDependencies = (
 				3F543E6A2D53F0E30038AB6F /* Apollo */,
 				3F543E7E2D54FB790038AB6F /* EmpatiaAPI */,
+				3F543E842D56BB290038AB6F /* EmpatiaAPI */,
 			);
 			productName = empatia;
 			productReference = 3F543E362D53CA0B0038AB6F /* empatia.app */;
@@ -623,6 +626,10 @@
 			productName = Apollo;
 		};
 		3F543E7E2D54FB790038AB6F /* EmpatiaAPI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EmpatiaAPI;
+		};
+		3F543E842D56BB290038AB6F /* EmpatiaAPI */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = EmpatiaAPI;
 		};

@@ -22,6 +22,7 @@ public enum SchemaMetadata: ApolloAPI.SchemaMetadata {
     switch typename {
     case "Post": return EmpatiaAPI.Objects.Post
     case "Query": return EmpatiaAPI.Objects.Query
+    case "User": return EmpatiaAPI.Objects.User
     default: return nil
     }
   }

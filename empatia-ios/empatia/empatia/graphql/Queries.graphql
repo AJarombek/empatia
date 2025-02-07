@@ -10,3 +10,14 @@ query FetchPosts {
         deleted
     }
 }
+
+query GetUser($username: String!) {
+  user(username: $username) {
+    username
+    firstName
+    lastName
+    email
+    phone
+    avatarUri
+  }
+}
