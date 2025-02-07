@@ -16,5 +16,10 @@ query {
         title
         username
         content
+        creationDate
+    }
+    user(username: "andy") {
+        firstName
+        lastName
     }
 }

@@ -1,8 +1,9 @@
 type Query {
     api_version: String!
     ping: Ping
-    users: [User]
     posts: [Post]
+    users: [User]
+    user(username: String!): User
 }
 
 type Ping {

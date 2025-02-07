@@ -1,7 +1,7 @@
 DROP TABLE IF EXISTS post;
 
 CREATE TABLE post (
-    id INTEGER PRIMARY KEY,
+    id INTEGER NOT NULL PRIMARY KEY,
     title TEXT NOT NULL,
     content TEXT,
     uri TEXT NOT NULL,
@@ -14,7 +14,7 @@ CREATE TABLE post (
 DROP TABLE IF EXISTS user;
 
 CREATE TABLE IF NOT EXISTS user (
-    username TEXT PRIMARY KEY,
+    username TEXT NOT NULL PRIMARY KEY,
     password TEXT NOT NULL,
     first_name TEXT NOT NULL,
     last_name TEXT,

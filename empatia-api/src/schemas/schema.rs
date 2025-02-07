@@ -1,7 +1,7 @@
 use std::time::{SystemTime, UNIX_EPOCH};
-use juniper::{EmptyMutation, EmptySubscription, FieldResult, GraphQLObject, RootNode};
+use juniper::{graphql_value, EmptyMutation, EmptySubscription, FieldResult, GraphQLObject, RootNode};
 use crate::data::post::get_posts;
-use crate::data::user::get_users;
+use crate::data::user::{get_user, get_users};
 use crate::schemas::context::Context;
 
 #[derive(GraphQLObject)]
@@ -44,10 +44,10 @@ struct User {
     username: String,
     password: String,
     first_name: String,
-    last_name: String,
+    last_name: Option<String>,
     email: String,
-    phone: String,
-    avatar_uri: String,
+    phone: Option<String>,
+    avatar_uri: Option<String>,
 }
 
 impl From<crate::data::user::User> for User {
@@ -82,14 +82,44 @@ impl QueryRoot {
         })
     }
 
-    async fn users(context: &Context) -> Vec<User> {
-        let db_users = get_users(&context.pool).await.unwrap_or_default();
-        db_users.into_iter().map(User::from).collect()
+    async fn users(context: &Context) -> FieldResult<Vec<User>> {
+        match get_users(&context.pool).await {
+            Ok(db_users) => Ok(db_users.into_iter().map(User::from).collect()),
+            Err(e) => {
+                eprintln!("Error fetching users: {:?}", e);
+                Err(juniper::FieldError::new(
+                    "Failed to fetch users",
+                    graphql_value!({ "internal_error": "Database error" })
+                ))
+            }
+        }
     }
 
-    async fn posts(context: &Context) -> Vec<Post> {
-        let db_posts = get_posts(&context.pool).await.unwrap_or_default();
-        db_posts.into_iter().map(Post::from).collect()
+    async fn user(context: &Context, username: String) -> FieldResult<Option<User>> {
+        match get_user(&context.pool, username).await {
+            Ok(Some(db_user)) => Ok(Some(User::from(db_user))),
+            Ok(None) => Ok(None),
+            Err(e) => {
+                eprintln!("Failed to get user: {:?}", e);
+                Err(juniper::FieldError::new(
+                    "Failed to fetch user",
+                    graphql_value!({ "internal_error": "Database error" })
+                ))
+            },
+        }
+    }
+
+    async fn posts(context: &Context) -> FieldResult<Vec<Post>> {
+        match get_posts(&context.pool).await {
+            Ok(db_posts) => Ok(db_posts.into_iter().map(Post::from).collect()),
+            Err(e) => {
+                eprintln!("Error fetching posts: {:?}", e);
+                Err(juniper::FieldError::new(
+                    "Failed to fetch posts",
+                    graphql_value!({ "internal_error": "Database error" })
+                ))
+            }
+        }
     }
 }
 
