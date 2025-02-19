@@ -9,6 +9,7 @@ import SwiftUI
 
 struct FeedView: View {
     @StateObject private var viewModel = FeedViewModel()
+    @StateObject private var userViewModel = UserViewModel()
     
     var body: some View {
         List(viewModel.posts ?? [], id: \.?.id) { post in
@@ -25,6 +26,7 @@ struct FeedView: View {
         }
         .onAppear {
             viewModel.fetchPosts()
+            userViewModel.loadUser(username: "andy")
         }
     }
 }

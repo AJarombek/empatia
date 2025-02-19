@@ -16,7 +16,7 @@ struct WelcomeView: View {
                 .font(.largeTitle)
                 .fontWeight(.bold)
             Button("Get Started") {
-                path.append("FeedView")
+                path.append("MainTabView")
                 print("Let's get it started, in heerrreee")
             }
             .padding()
