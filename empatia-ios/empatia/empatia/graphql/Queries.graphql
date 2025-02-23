@@ -16,6 +16,7 @@ query GetUser($username: String!) {
     username
     firstName
     lastName
+    location
     email
     phone
     avatarUri

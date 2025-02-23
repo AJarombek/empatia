@@ -26,6 +26,7 @@ type User {
     password: String!
     firstName: String!
     lastName: String
+    location: String
     email: String!
     phone: String
     avatarUri: String

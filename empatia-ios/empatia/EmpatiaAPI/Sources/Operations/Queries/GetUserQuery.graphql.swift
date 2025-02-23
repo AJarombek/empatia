@@ -7,7 +7,7 @@ public class GetUserQuery: GraphQLQuery {
   public static let operationName: String = "GetUser"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"query GetUser($username: String!) { user(username: $username) { __typename username firstName lastName email phone avatarUri } }"#
+      #"query GetUser($username: String!) { user(username: $username) { __typename username firstName lastName location email phone avatarUri } }"#
     ))
 
   public var username: String
@@ -42,6 +42,7 @@ public class GetUserQuery: GraphQLQuery {
         .field("username", String.self),
         .field("firstName", String.self),
         .field("lastName", String?.self),
+        .field("location", String?.self),
         .field("email", String.self),
         .field("phone", String?.self),
         .field("avatarUri", String?.self),
@@ -50,6 +51,7 @@ public class GetUserQuery: GraphQLQuery {
       public var username: String { __data["username"] }
       public var firstName: String { __data["firstName"] }
       public var lastName: String? { __data["lastName"] }
+      public var location: String? { __data["location"] }
       public var email: String { __data["email"] }
       public var phone: String? { __data["phone"] }
       public var avatarUri: String? { __data["avatarUri"] }

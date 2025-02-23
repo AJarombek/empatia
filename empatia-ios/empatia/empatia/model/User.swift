@@ -11,6 +11,7 @@ struct User {
     let username: String
     let firstName: String?
     let lastName: String?
+    let location: String?
     let email: String?
     let phone: String?
     let avatarUri: String?
@@ -19,6 +20,7 @@ struct User {
         self.username = apiUser.username
         self.firstName = apiUser.firstName
         self.lastName = apiUser.lastName
+        self.location = apiUser.location
         self.email = apiUser.email
         self.phone = apiUser.phone
         self.avatarUri = apiUser.avatarUri
@@ -30,6 +32,7 @@ struct User {
         self.username = username
         self.firstName = userData["firstName"] as? String
         self.lastName = userData["lastName"] as? String
+        self.location = userData["location"] as? String
         self.email = userData["email"] as? String
         self.phone = userData["phone"] as? String
         self.avatarUri = userData["avatarUri"] as? String
