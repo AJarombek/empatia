@@ -14,7 +14,11 @@ struct ContentView: View {
         NavigationStack(path: $path) {
             WelcomeView(path: $path)
                 .navigationDestination(for: String.self) { _ in
-                    MainTabView()
+                    VStack {
+                        HeaderView()
+                        MainTabView()
+                    }
+                    .navigationBarBackButtonHidden(true)
                 }
         }
     }

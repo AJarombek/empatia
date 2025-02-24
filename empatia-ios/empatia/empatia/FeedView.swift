@@ -8,11 +8,11 @@
 import SwiftUI
 
 struct FeedView: View {
-    @StateObject private var viewModel = FeedViewModel()
-    @StateObject private var userViewModel = UserViewModel()
+    @ObservedObject var userViewModel: UserViewModel
+    @StateObject private var feedViewModel = FeedViewModel()
     
     var body: some View {
-        List(viewModel.posts ?? [], id: \.?.id) { post in
+        List(feedViewModel.posts ?? [], id: \.?.id) { post in
             if let post = post {
                 VStack(alignment: .leading) {
                     Text(post.title)
@@ -25,12 +25,11 @@ struct FeedView: View {
             }
         }
         .onAppear {
-            viewModel.fetchPosts()
-            userViewModel.loadUser(username: "andy")
+            feedViewModel.fetchPosts()
         }
     }
 }
 
 #Preview {
-    FeedView()
+    FeedView(userViewModel: UserViewModel())
 }

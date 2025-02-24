@@ -59,4 +59,10 @@ class UserViewModel: ObservableObject {
         
         return User(from: userData)
     }
+    
+    func removeUser() {
+        UserDefaults.standard.removeObject(forKey: "storedUserData")
+        UserDefaults.standard.synchronize()
+        self.user = nil
+    }
 }

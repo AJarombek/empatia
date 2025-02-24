@@ -8,9 +8,11 @@
 import SwiftUI
 
 struct MainTabView: View {
+    @StateObject private var userViewModel = UserViewModel()
+    
     var body: some View {
         TabView {
-            FeedView()
+            FeedView(userViewModel: userViewModel)
                 .tabItem {
                     Label("Feed", systemImage: "list.bullet")
                 }
@@ -20,10 +22,13 @@ struct MainTabView: View {
                     Label("Create Post", systemImage: "plus.square")
                 }
             
-            Text("Profile")
+            ProfileView(userViewModel: userViewModel)
                 .tabItem {
                     Label("Profile", systemImage: "person.circle")
                 }
+        }
+        .onAppear {
+            userViewModel.loadUser(username: "andy")
         }
     }
 }
