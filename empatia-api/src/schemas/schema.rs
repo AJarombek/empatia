@@ -3,6 +3,9 @@ use juniper::{graphql_value, EmptyMutation, EmptySubscription, FieldResult, Grap
 use crate::data::post::get_posts;
 use crate::data::user::{get_user, get_users};
 use crate::schemas::context::Context;
+use chrono::{DateTime, Utc};
+use base64::{Engine};
+use base64::engine::general_purpose::STANDARD;
 
 #[derive(GraphQLObject)]
 #[graphql(description = "Ping")]
@@ -11,11 +14,29 @@ struct Ping {
 }
 
 #[derive(GraphQLObject)]
+struct PageInfo {
+    has_next_page: bool,
+    end_cursor: Option<String>,
+}
+
+#[derive(GraphQLObject)]
+struct PostEdge {
+    node: Post,
+    cursor: String,
+}
+
+#[derive(GraphQLObject)]
+struct PostConnection {
+    edges: Vec<PostEdge>,
+    page_info: PageInfo,
+}
+
+#[derive(GraphQLObject)]
 #[graphql(description = "Post")]
 struct Post {
     id: i32,
     title: String,
-    content: String,
+    content: Option<String>,
     uri: String,
     username: String,
     creation_date: String,
@@ -37,6 +58,22 @@ impl From<crate::data::post::Post> for Post {
         }
     }
 }
+
+impl From<&crate::data::post::Post> for Post {
+    fn from(db_post: &crate::data::post::Post) -> Self {
+        Post {
+            id: db_post.id,
+            title: db_post.title.clone(),
+            content: db_post.content.clone(),
+            uri: db_post.uri.clone(),
+            username: db_post.username.clone(),
+            creation_date: db_post.creation_date.clone(),
+            modification_date: db_post.modification_date.clone(),
+            deleted: db_post.deleted,
+        }
+    }
+}
+
 
 #[derive(GraphQLObject)]
 #[graphql(description = "User")]
@@ -111,9 +148,35 @@ impl QueryRoot {
         }
     }
 
-    async fn posts(context: &Context) -> FieldResult<Vec<Post>> {
-        match get_posts(&context.pool).await {
-            Ok(db_posts) => Ok(db_posts.into_iter().map(Post::from).collect()),
+    async fn posts(&self, context: &Context, username: Option<String>, first: Option<i32>, after: Option<String>) -> FieldResult<PostConnection> {
+        let limit = first.unwrap_or(10).min(50) as i64;
+        let after_cursor = after.and_then(|c| decode_cursor(&c));
+
+        match get_posts(&context.pool, username.as_deref(), limit + 1, after_cursor).await {
+            Ok(posts) => {
+                let has_next_page = posts.len() > limit as usize;
+                let posts = posts.into_iter().take(limit as usize).collect::<Vec<_>>();
+
+                let edges: Vec<PostEdge> = posts.iter().map(|db_post| {
+                    let post = Post::from(db_post);
+                    let creation_date = post.creation_date.clone();
+                    let id = post.id;
+                    PostEdge {
+                        node: post,
+                        cursor: encode_cursor(creation_date.as_str(), id),
+                    }
+                }).collect();
+
+                let end_cursor = edges.last().map(|edge| edge.cursor.clone());
+
+                Ok(PostConnection {
+                    edges,
+                    page_info: PageInfo {
+                        has_next_page,
+                        end_cursor,
+                    },
+                })
+            },
             Err(e) => {
                 eprintln!("Error fetching posts: {:?}", e);
                 Err(juniper::FieldError::new(
@@ -123,6 +186,28 @@ impl QueryRoot {
             }
         }
     }
+}
+
+fn encode_cursor(date: &str, id: i32) -> String {
+    let datetime_with_offset = DateTime::parse_from_rfc3339(date).unwrap();
+    let datetime_utc: DateTime<Utc> = datetime_with_offset.with_timezone(&Utc);
+    STANDARD.encode(format!("{}:{}", datetime_utc.timestamp_millis(), id))
+}
+
+fn decode_cursor(cursor: &str) -> Option<(DateTime<Utc>, i32)> {
+    STANDARD.decode(cursor)
+        .ok()
+        .and_then(|v| String::from_utf8(v).ok())
+        .and_then(|s| {
+            let parts: Vec<&str> = s.split(':').collect();
+            if parts.len() == 2 {
+                let timestamp = parts[0].parse::<i64>().ok()?;
+                let id = parts[1].parse::<i32>().ok()?;
+                Some((DateTime::from_timestamp_millis(timestamp)?, id))
+            } else {
+                None
+            }
+        })
 }
 
 pub type Schema = RootNode<'static, QueryRoot, EmptyMutation<Context>, EmptySubscription<Context>>;

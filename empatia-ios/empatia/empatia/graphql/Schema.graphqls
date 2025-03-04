@@ -1,7 +1,7 @@
 type Query {
     api_version: String!
     ping: Ping
-    posts: [Post]
+    posts(username: String, first: Int, after: String): PostConnection!
     users: [User]
     user(username: String!): User
 }
@@ -19,6 +19,21 @@ type Post {
     creationDate: String!
     modificationDate: String
     deleted: Boolean
+}
+
+type PostConnection {
+  edges: [PostEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PostEdge {
+  node: Post!
+  cursor: String!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
 }
 
 type User {
