@@ -1,13 +1,22 @@
-query FetchPosts {
-    posts {
-        id
-        title
-        username
-        content
-        uri
-        creationDate
-        modificationDate
-        deleted
+query FetchPosts($username: String, $first: Int, $after: String) {
+    posts(username: $username, first: $first, after: $after) {
+        edges {
+            node {
+                id
+                title
+                content
+                uri
+                username
+                creationDate
+                modificationDate
+                deleted
+            }
+            cursor
+        }
+        pageInfo {
+            hasNextPage
+            endCursor
+        }
     }
 }
 

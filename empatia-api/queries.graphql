@@ -6,20 +6,37 @@ query {
     apiVersion
 }
 
-# Get basic results about users and posts
+# Get basic results about users
 query {
     users {
         username
         phone
     }
-    posts {
-        title
-        username
-        content
-        creationDate
-    }
     user(username: "andy") {
         firstName
         lastName
+    }
+}
+
+# Pagination of posts
+query {
+    posts(username: "andy", first: 10, after: "MTc0MDIyNjIwMDAwMDoy") {
+        edges {
+            node {
+                id
+                title
+                content
+                uri
+                username
+                creationDate
+                modificationDate
+                deleted
+            }
+            cursor
+        }
+        pageInfo {
+            hasNextPage
+            endCursor
+        }
     }
 }

@@ -20,7 +20,10 @@ public enum SchemaMetadata: ApolloAPI.SchemaMetadata {
 
   public static func objectType(forTypename typename: String) -> ApolloAPI.Object? {
     switch typename {
+    case "PageInfo": return EmpatiaAPI.Objects.PageInfo
     case "Post": return EmpatiaAPI.Objects.Post
+    case "PostConnection": return EmpatiaAPI.Objects.PostConnection
+    case "PostEdge": return EmpatiaAPI.Objects.PostEdge
     case "Query": return EmpatiaAPI.Objects.Query
     case "User": return EmpatiaAPI.Objects.User
     default: return nil
